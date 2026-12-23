@@ -1,5 +1,6 @@
 /* 本站两部片子的唯一映射：地址、封面、画幅、文字摘要与出口。
-   本地候选期视频与封面放在 public/media-local/，不进版本库、不推远端。 */
+   封面随站点在 public/media/films/；视频放 website/media-src/films/（不进版本库），
+   部署时复制到站点根 media/films/。 */
 
 export type SiteFilmId = "career" | "family";
 
@@ -20,8 +21,8 @@ export const SITE_FILMS: Record<SiteFilmId, SiteFilm> = {
   career: {
     id: "career",
     title: "从真实家庭出发",
-    src: "/media-local/career-film.mp4",
-    poster: "/media-local/career-poster.jpg",
+    src: "/media/films/career-film.mp4",
+    poster: "/media/films/career-poster.jpg",
     width: 1920,
     height: 1080,
     summary:
@@ -33,8 +34,8 @@ export const SITE_FILMS: Record<SiteFilmId, SiteFilm> = {
   family: {
     id: "family",
     title: "Family Space 产品片",
-    src: "/media-local/family-film.mp4",
-    poster: "/media-local/family-poster.jpg",
+    src: "/media/films/family-film.mp4",
+    poster: "/media/films/family-poster.jpg",
     width: 1080,
     height: 1920,
     summary:
