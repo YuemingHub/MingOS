@@ -1877,3 +1877,343 @@ a.space--family:focus-visible .space__go::after {
     filter: none;
   }
 }
+
+/* ============================================================
+   Issue #190 · 两部片子的轻量入口、原生弹窗与无脚本备用区
+   ============================================================ */
+
+/* 首屏下方的轻量入口：只有文字与一枚点，不加载影片 */
+.hero__film-entry {
+  margin-top: clamp(14px, 2.4vh, 24px);
+}
+
+.film-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 0;
+  color: var(--text-2);
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid var(--hair-2);
+  transition: color var(--t-1) var(--ease), border-color var(--t-1) var(--ease);
+}
+
+.film-entry:hover,
+.film-entry:focus-visible {
+  color: var(--text);
+  border-color: var(--stroke-2);
+}
+
+.film-entry__dot,
+.familyline__dot {
+  flex: 0 0 auto;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.12);
+}
+
+.film-entry__meta,
+.familyline__meta {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+}
+
+/* 三种关系下面：独立一行 */
+.familyline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 28px;
+  margin-top: clamp(28px, 4vh, 44px);
+  padding-top: clamp(18px, 2.4vh, 26px);
+  border-top: 1px solid var(--hair);
+}
+
+.familyline__q {
+  font-family: var(--serif);
+  font-size: clamp(15px, 0.5vw + 13.5px, 17px);
+  color: var(--text-2);
+  letter-spacing: 0.02em;
+}
+
+.familyline__acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 26px;
+}
+
+.familyline__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 4px 0;
+  font-size: 13px;
+  color: var(--text-2);
+  border-bottom: 1px solid var(--hair-2);
+  transition: color var(--t-1) var(--ease), border-color var(--t-1) var(--ease);
+}
+
+.familyline__link:hover,
+.familyline__link:focus-visible {
+  color: var(--text);
+  border-color: var(--stroke-2);
+}
+
+.familyline__link--go {
+  color: var(--gold);
+  border-color: var(--life-line);
+}
+
+/* 备用播放区：无脚本时完整可读可播；脚本可用时隐藏 */
+.film-fallback {
+  padding: calc(var(--beat-gap) * 0.55) 0 calc(var(--beat-gap) * 0.4);
+  border-top: 1px solid var(--hair-2);
+}
+
+.film-fallback__h {
+  margin-top: 14px;
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 400;
+  color: var(--text);
+}
+
+.film-fallback__intro {
+  max-width: 46ch;
+  margin-top: 12px;
+  color: var(--text-3);
+  font-size: 12.5px;
+  line-height: 1.9;
+}
+
+.film-fallback__item {
+  max-width: 720px;
+  padding-top: clamp(26px, 4vh, 40px);
+  margin-top: clamp(26px, 4vh, 40px);
+  border-top: 1px solid var(--hair-2);
+}
+
+.film-fallback__label {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--text-3);
+}
+
+.film-fallback__item h3 {
+  margin-top: 8px;
+  font-family: var(--serif);
+  font-size: clamp(17px, 1.4vw + 13px, 22px);
+  font-weight: 400;
+  color: var(--text);
+}
+
+.film-fallback__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 16px;
+  background: #000;
+}
+
+.film-fallback__video--career {
+  max-width: 720px;
+  aspect-ratio: 16 / 9;
+}
+
+.film-fallback__video--family {
+  width: min(100%, 300px);
+  aspect-ratio: 9 / 16;
+  max-height: 70vh;
+  object-fit: contain;
+}
+
+.film-fallback__item > p {
+  max-width: 46ch;
+  margin-top: 12px;
+  color: var(--text-2);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.film-fallback__note {
+  color: var(--text-3) !important;
+  font-size: 11.5px !important;
+}
+
+.film-fallback__item .more {
+  margin-top: 14px;
+}
+
+.js.dialog-ok .film-fallback {
+  display: none;
+}
+
+/* 原生弹窗 */
+.film-dialog {
+  width: min(92vw, 1080px);
+  max-height: 92vh;
+  padding: 0;
+  border: 1px solid var(--stroke-2);
+  background: var(--bg-1);
+  color: var(--text);
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6);
+}
+
+.film-dialog::backdrop {
+  background: rgba(8, 7, 5, 0.78);
+  backdrop-filter: blur(3px);
+}
+
+.film-dialog__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 16px clamp(16px, 2.4vw, 26px);
+  border-bottom: 1px solid var(--hair);
+}
+
+.film-dialog__label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--text-3);
+}
+
+.film-dialog__title {
+  margin-top: 4px;
+  font-family: var(--serif);
+  font-size: clamp(15px, 0.6vw + 13px, 18px);
+  color: var(--text);
+}
+
+.film-dialog__close {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--stroke-2);
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.film-dialog__close:hover,
+.film-dialog__close:focus-visible {
+  color: var(--text);
+  border-color: var(--stroke-4);
+}
+
+.film-dialog__frame {
+  display: flex;
+  justify-content: center;
+  padding: clamp(12px, 1.6vw, 20px);
+}
+
+.film-dialog__video {
+  display: block;
+  width: 100%;
+  max-height: 68vh;
+  background: #000;
+}
+
+.film-dialog__video[poster][width="1920"] {
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+}
+
+.film-dialog__video[poster][width="1080"] {
+  width: min(100%, 420px);
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+}
+
+.film-dialog__note {
+  padding: 0 clamp(16px, 2.4vw, 26px) 12px;
+  font-size: 11.5px;
+  line-height: 1.8;
+  color: var(--text-3);
+}
+
+.film-dialog__error {
+  margin: 0 clamp(16px, 2.4vw, 26px) 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--stroke-2);
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: var(--text-2);
+}
+
+.film-dialog__error a {
+  color: var(--gold);
+  border-bottom: 1px solid var(--life-line);
+}
+
+.film-dialog__summary {
+  padding: 0 clamp(16px, 2.4vw, 26px) clamp(14px, 2vh, 22px);
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: var(--text-2);
+}
+
+.film-dialog__summary summary {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--text-3);
+}
+
+.film-dialog__summary p {
+  max-width: 56ch;
+  margin-top: 8px;
+}
+
+/* 页尾「认识月明」 */
+.end__me {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 10px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  color: var(--dawn-sub);
+  border-bottom: 1px solid var(--dawn-line-soft);
+}
+
+.end__me:hover {
+  color: var(--dawn-ink);
+}
+
+@media (max-width: 720px) {
+  .familyline {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .film-dialog__frame {
+    padding: 10px;
+  }
+
+  .film-dialog__video {
+    max-height: 56vh;
+  }
+
+  .film-dialog__video[poster][width="1080"] {
+    width: min(100%, 260px);
+  }
+}

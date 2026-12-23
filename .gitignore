@@ -3,3 +3,6 @@ coverage/
 .tmp/
 *.log
 .DS_Store
+
+# Issue #190 本地候选视频（不进版本库、不推远端）
+website/public/media-local/
