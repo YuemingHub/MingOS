@@ -1916,14 +1916,6 @@ a.space--family:focus-visible .space__go::after {
   box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.12);
 }
 
-.film-entry__meta,
-.familyline__meta {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.04em;
-  color: var(--text-3);
-}
-
 /* 三种关系下面：独立一行 */
 .familyline {
   display: flex;
@@ -1987,26 +1979,11 @@ a.space--family:focus-visible .space__go::after {
   color: var(--text);
 }
 
-.film-fallback__intro {
-  max-width: 46ch;
-  margin-top: 12px;
-  color: var(--text-3);
-  font-size: 12.5px;
-  line-height: 1.9;
-}
-
 .film-fallback__item {
   max-width: 720px;
   padding-top: clamp(26px, 4vh, 40px);
   margin-top: clamp(26px, 4vh, 40px);
   border-top: 1px solid var(--hair-2);
-}
-
-.film-fallback__label {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
-  color: var(--text-3);
 }
 
 .film-fallback__item h3 {
@@ -2045,11 +2022,6 @@ a.space--family:focus-visible .space__go::after {
   line-height: 1.9;
 }
 
-.film-fallback__note {
-  color: var(--text-3) !important;
-  font-size: 11.5px !important;
-}
-
 .film-fallback__item .more {
   margin-top: 14px;
 }
@@ -2082,13 +2054,6 @@ a.space--family:focus-visible .space__go::after {
   gap: 12px 24px;
   padding: 16px clamp(16px, 2.4vw, 26px);
   border-bottom: 1px solid var(--hair);
-}
-
-.film-dialog__label {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  color: var(--text-3);
 }
 
 .film-dialog__title {
@@ -2138,13 +2103,6 @@ a.space--family:focus-visible .space__go::after {
   width: min(100%, 420px);
   aspect-ratio: 9 / 16;
   object-fit: contain;
-}
-
-.film-dialog__note {
-  padding: 0 clamp(16px, 2.4vw, 26px) 12px;
-  font-size: 11.5px;
-  line-height: 1.8;
-  color: var(--text-3);
 }
 
 .film-dialog__error {

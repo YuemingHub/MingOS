@@ -104,9 +104,6 @@ function FilmEntry({ id, children }: { id: SiteFilmId; children: ReactNode }) {
     <a className="film-entry" href={film.fallbackHref} data-film-open={id}>
       <span className="film-entry__dot" aria-hidden="true" />
       <span className="film-entry__text">{children}</span>
-      <span className="film-entry__meta" aria-hidden="true">
-        约 {film.durationLabel} ↗
-      </span>
     </a>
   );
 }
@@ -119,12 +116,9 @@ function FilmDialog({ film }: { film: SiteFilm }) {
       aria-labelledby={`film-${film.id}-title`}
     >
       <div className="film-dialog__bar">
-        <div>
-          <p className="film-dialog__label">{film.label}</p>
-          <p className="film-dialog__title" id={`film-${film.id}-title`}>
-            《{film.title}》
-          </p>
-        </div>
+        <p className="film-dialog__title" id={`film-${film.id}-title`}>
+          《{film.title}》
+        </p>
         <button type="button" className="film-dialog__close" data-film-close aria-label="关闭播放器">
           关闭 ✕
         </button>
@@ -145,9 +139,6 @@ function FilmDialog({ film }: { film: SiteFilm }) {
           <a href={film.fallbackHref}>看文字摘要</a>。
         </video>
       </div>
-      <p className="film-dialog__note">
-        时长约 {film.durationLabel} · 字幕：{film.captions}
-      </p>
       <div className="film-dialog__error" hidden>
         <p>片子暂时没有加载出来。可以先看下面的文字摘要，或{film.productLabel}。</p>
         <p>
@@ -175,16 +166,10 @@ function FilmFallback() {
         <h2 className="film-fallback__h" id="films-title">
           两部片子，两个入口。
         </h2>
-        <p className="film-fallback__intro">
-          这一块是没有脚本时的备用播放区；脚本可用时，页面上方的两个入口会在本页弹窗里播放。
-        </p>
         {(["career", "family"] as const).map((id) => {
           const film = SITE_FILMS[id];
           return (
             <article className="film-fallback__item" id={`film-${id}-fallback`} key={id}>
-              <p className="film-fallback__label">
-                {film.label} · 约 {film.durationLabel}
-              </p>
               <h3>《{film.title}》</h3>
               <video
                 className={`film-fallback__video film-fallback__video--${id}`}
@@ -200,7 +185,6 @@ function FilmFallback() {
                 <a href={film.src}>影片文件</a>。
               </video>
               <p>{film.summary}</p>
-              <p className="film-fallback__note">字幕：{film.captions}</p>
               <a className="more" href={film.productHref}>
                 {film.productLabel} <span aria-hidden="true">↗</span>
               </a>
@@ -446,9 +430,6 @@ function Relationships() {
             <a className="familyline__link" href="#film-family-fallback" data-film-open="family">
               <span className="familyline__dot" aria-hidden="true" />
               看家明短片
-              <span className="familyline__meta" aria-hidden="true">
-                约 {SITE_FILMS.family.durationLabel} ↗
-              </span>
             </a>
             <a className="familyline__link familyline__link--go" href="https://ymai.love/">
               进入家庭空间 <span aria-hidden="true">↗</span>
