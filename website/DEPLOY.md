@@ -171,3 +171,8 @@ curl -I https://mingos.cn/favicon.ico   # 301 → /icon.svg
 ```
 
 最后用真实浏览器过一遍手机 + 桌面、无 JS、reduced-motion。
+
+## 发布记录
+
+- `2026-12-23` · Issue #190 · 首屏与三种关系下加入两部片子入口；源提交 `2f359c4`；见
+  [`docs/website-release-20261223-issue190.md`](../docs/website-release-20261223-issue190.md)。

@@ -2,7 +2,7 @@
 >
 > MingOS remains the public home for **proven shared semantics**, but is now **FREEZE-BY-DEFAULT**: do not expand runtime/platform abstractions unless repeated real failures across independent Life Spaces / reality systems prove a cross-space need that cannot be owned locally or borrowed externally.
 >
-> Portfolio consolidation is tracked in Issue #43. The durable Foundation principle texts now live in [`foundation/`](foundation/), harvested from `YuemingHub/mingos-foundation` @ `fc40f98` — see [`foundation/README.md`](foundation/README.md) for provenance and status limits. The live mingos.cn source now lives in [`website/`](website/), absorbed byte-for-byte from `YuemingHub/MingOS-web` @ `9f31914` — see [`docs/website-source-absorption.md`](docs/website-source-absorption.md) for provenance and the open `MingOS-web@main` divergence. **No cutover has happened: `MingOS-web` and production still serve mingos.cn today.**
+> Portfolio consolidation is tracked in Issue #43. The durable Foundation principle texts now live in [`foundation/`](foundation/), harvested from `YuemingHub/mingos-foundation` @ `fc40f98` — see [`foundation/README.md`](foundation/README.md) for provenance and status limits. The live mingos.cn source now lives in [`website/`](website/), absorbed byte-for-byte from `YuemingHub/MingOS-web` @ `9f31914` — see [`docs/website-source-absorption.md`](docs/website-source-absorption.md) for provenance. **mingos.cn cutover to this repository has happened (2026-09-26); the latest public release is 2026-12-23 (Issue #190), recorded in [`docs/website-release-20261223-issue190.md`](docs/website-release-20261223-issue190.md).**
 >
 > Closed Drafts #36/#37 are provenance, not active queues.
 
