@@ -1,6 +1,10 @@
+import { SITE_FILMS, type SiteFilm, type SiteFilmId } from "./films";
+import type { ReactNode } from "react";
+
 const YEAR = new Date().getFullYear();
 
-/* 三个空间唯一的对外地址，改域名只改这里 */
+/* 三个空间唯一的对外地址，改域名只改这里。
+   个人主页在 ymai.me 根；自我空间在 /gui/，两者明确分开。 */
 const SPACES = [
   {
     key: "self",
@@ -8,8 +12,8 @@ const SPACES = [
     name: "我与自己",
     verb: "我选择。",
     desc: "我是谁。我感受到什么。什么是我真正想要的。",
-    url: "https://ymai.me",
-    domain: "ymai.me",
+    url: "https://ymai.me/gui/",
+    domain: "ymai.me/gui",
   },
   {
     key: "family",
@@ -92,6 +96,180 @@ const DAWN = {
   sunEdge: "#e3cb92",
 } as const;
 
+/* 两部片子：页面上的入口先给文字，点开才在本页加载影片。
+   JS 不可用或浏览器不支持 dialog 时，入口跳到页面末尾的备用播放区。 */
+function FilmEntry({ id, children }: { id: SiteFilmId; children: ReactNode }) {
+  const film = SITE_FILMS[id];
+  return (
+    <a className="film-entry" href={film.fallbackHref} data-film-open={id}>
+      <span className="film-entry__dot" aria-hidden="true" />
+      <span className="film-entry__text">{children}</span>
+    </a>
+  );
+}
+
+function FilmDialog({ film }: { film: SiteFilm }) {
+  return (
+    <dialog
+      className="film-dialog"
+      id={`film-${film.id}-dialog`}
+      aria-labelledby={`film-${film.id}-title`}
+    >
+      <div className="film-dialog__bar">
+        <p className="film-dialog__title" id={`film-${film.id}-title`}>
+          《{film.title}》
+        </p>
+        <button type="button" className="film-dialog__close" data-film-close aria-label="关闭播放器">
+          关闭 ✕
+        </button>
+      </div>
+      <div className="film-dialog__frame">
+        <video
+          className="film-dialog__video"
+          controls
+          playsInline
+          preload="none"
+          poster={film.poster}
+          data-src={film.src}
+          width={film.width}
+          height={film.height}
+        >
+          你的浏览器不支持视频播放。可以
+          <a href={film.src}>直接打开影片文件</a>，或
+          <a href={film.fallbackHref}>看文字摘要</a>。
+        </video>
+      </div>
+      <div className="film-dialog__error" hidden>
+        <p>片子暂时没有加载出来。可以先看下面的文字摘要，或{film.productLabel}。</p>
+        <p>
+          <a href={film.productHref}>{film.productLabel} ↗</a>
+          <span aria-hidden="true"> · </span>
+          <a href="https://ymai.me/#contact">联系月明</a>
+        </p>
+      </div>
+      <details className="film-dialog__summary">
+        <summary>片子讲什么</summary>
+        <p>{film.summary}</p>
+      </details>
+    </dialog>
+  );
+}
+
+function FilmFallback() {
+  return (
+    <section className="film-fallback" id="films" aria-labelledby="films-title">
+      <div className="wrap">
+        <p className="beat-no">
+          <i />
+          <span className="label">FILMS · 两部片子</span>
+        </p>
+        <h2 className="film-fallback__h" id="films-title">
+          两部片子，两个入口。
+        </h2>
+        {(["career", "family"] as const).map((id) => {
+          const film = SITE_FILMS[id];
+          return (
+            <article className="film-fallback__item" id={`film-${id}-fallback`} key={id}>
+              <h3>《{film.title}》</h3>
+              <video
+                className={`film-fallback__video film-fallback__video--${id}`}
+                controls
+                playsInline
+                preload="none"
+                poster={film.poster}
+                width={film.width}
+                height={film.height}
+              >
+                <source src={film.src} type="video/mp4" />
+                你的浏览器不支持视频播放。可以直接打开
+                <a href={film.src}>影片文件</a>。
+              </video>
+              <p>{film.summary}</p>
+              <a className="more" href={film.productHref}>
+                {film.productLabel} <span aria-hidden="true">↗</span>
+              </a>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+/* 原生 dialog：ESC 与关闭按钮都能退出；关闭时暂停并归还焦点；
+   打开一个会关掉另一个；只有点开后才加载影片。 */
+const FILM_UI = `
+(function () {
+  var dialogs = Array.prototype.slice.call(document.querySelectorAll("dialog.film-dialog"));
+  if (!dialogs.length) return;
+  var lastTrigger = null;
+  var test = document.createElement("dialog");
+  if (typeof test.showModal !== "function") return;
+  document.documentElement.classList.add("dialog-ok");
+  function pauseAll(except) {
+    Array.prototype.forEach.call(document.querySelectorAll("video"), function (video) {
+      if (video !== except && !video.paused) {
+        try { video.pause(); } catch (error) {}
+      }
+    });
+  }
+  function openFilm(id, trigger) {
+    var dialog = document.getElementById("film-" + id + "-dialog");
+    if (!dialog) return false;
+    Array.prototype.forEach.call(dialogs, function (other) {
+      if (other !== dialog && other.open) other.close();
+    });
+    var video = dialog.querySelector("video");
+    if (video && !video.getAttribute("src") && video.getAttribute("data-src")) {
+      video.setAttribute("src", video.getAttribute("data-src"));
+    }
+    lastTrigger = trigger;
+    dialog.showModal();
+    var closeButton = dialog.querySelector("[data-film-close]");
+    if (closeButton) closeButton.focus();
+    return true;
+  }
+  document.addEventListener("click", function (event) {
+    var target = event.target;
+    if (!target || !target.closest) return;
+    var opener = target.closest("[data-film-open]");
+    if (opener) {
+      var id = opener.getAttribute("data-film-open");
+      if (openFilm(id, opener)) event.preventDefault();
+      return;
+    }
+    var closer = target.closest("[data-film-close]");
+    if (closer) {
+      var owner = closer.closest("dialog");
+      if (owner) owner.close();
+    }
+  });
+  dialogs.forEach(function (dialog) {
+    var video = dialog.querySelector("video");
+    dialog.addEventListener("close", function () {
+      if (video) {
+        try { video.pause(); } catch (error) {}
+      }
+      if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
+      lastTrigger = null;
+    });
+    dialog.addEventListener("click", function (event) {
+      if (event.target === dialog) dialog.close();
+    });
+    if (video) {
+      video.addEventListener("error", function () {
+        var box = dialog.querySelector(".film-dialog__error");
+        if (box) box.removeAttribute("hidden");
+      });
+    }
+  });
+  document.addEventListener("play", function (event) {
+    var target = event.target;
+    if (target && target.tagName === "VIDEO") pauseAll(target);
+  }, true);
+})();
+`;
+
 /* 顶部：只有名字与一枚未闭合的圆。
    总纲：首屏不要产品卡片、不要按钮矩阵、不要三个域名。先把问题立住。 */
 function Top() {
@@ -133,6 +311,9 @@ function Hero() {
         </h1>
         <p className="hero__sub rv" data-d="2">
           从自己，到关系，再到真实世界。
+        </p>
+        <p className="hero__film-entry rv" data-d="2">
+          <FilmEntry id="career">看事业短片 · 从真实家庭出发</FilmEntry>
         </p>
       </div>
       <div className="scrollcue" aria-hidden="true">
@@ -242,6 +423,19 @@ function Relationships() {
           <br className="br-lg" aria-hidden="true" />
           是一个人存在于世界上的三个基本方向。
         </p>
+
+        <div className="familyline rv">
+          <p className="familyline__q">在一个家里，这意味着什么？</p>
+          <div className="familyline__acts">
+            <a className="familyline__link" href="#film-family-fallback" data-film-open="family">
+              <span className="familyline__dot" aria-hidden="true" />
+              看家明短片
+            </a>
+            <a className="familyline__link familyline__link--go" href="https://ymai.love/">
+              进入家庭空间 <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -393,6 +587,10 @@ function End() {
           <p className="end__ming-close">现实和选择，留给人。</p>
         </div>
 
+        <a className="end__me" href="https://ymai.me/">
+          认识月明 · ymai.me <span aria-hidden="true">↗</span>
+        </a>
+
         {/* 兄弟站点关系只放在结束区，不做产品矩阵导航（见 MING_VISUAL_LANGUAGE §2.1）。
             这一段是反相的亮色底，所以图上只用墨色阶，不套用四个站的生命色——
             浅底上那几种浅色描边过不了对比度。 */}
@@ -401,9 +599,9 @@ function End() {
             Founder 点名要画的日出小人（.end__o），同一屏出现两次同一个剪影。
             图放在三个空间站：ymai.me / ymai.love / ymai.fun。 */}
         <nav className="sibs" aria-label="同一个体系里的另外三个空间">
-          <a href="https://ymai.me" rel="noopener">
+          <a href="https://ymai.me/gui/" rel="noopener">
             <b>我和自己</b>
-            ymai.me
+            ymai.me/gui
           </a>
           <a href="https://ymai.love" rel="noopener">
             <b>我和我家</b>
@@ -450,8 +648,12 @@ export default function Home() {
         <Hero />
         <Relationships />
         <Carried />
+        <FilmFallback />
       </main>
       <End />
+      <FilmDialog film={SITE_FILMS.career} />
+      <FilmDialog film={SITE_FILMS.family} />
+      <script dangerouslySetInnerHTML={{ __html: FILM_UI }} />
     </>
   );
 }

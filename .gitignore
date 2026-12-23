@@ -3,3 +3,6 @@ coverage/
 .tmp/
 *.log
 .DS_Store
+
+# Issue #190 影片部署源：视频不进版本库，发布时复制到站点根 media/films/
+website/media-src/
